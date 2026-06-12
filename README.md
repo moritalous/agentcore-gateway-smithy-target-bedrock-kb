@@ -1,0 +1,1 @@
+# agentcore-gateway-smithy-target-bedrock-kb
