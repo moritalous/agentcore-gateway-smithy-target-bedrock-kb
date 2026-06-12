@@ -1,0 +1,128 @@
+{
+	"smithy": "2.0",
+	"shapes": {
+		"com.amazonaws.bedrockagentruntime#AmazonBedrockAgentRunTimeService": {
+			"type": "service",
+			"version": "2023-07-26",
+			"operations": [
+				{
+					"target": "com.amazonaws.bedrockagentruntime#Retrieve"
+				}
+			],
+			"traits": {
+				"aws.api#service": {
+					"sdkId": "Bedrock Agent Runtime",
+					"arnNamespace": "bedrock",
+					"endpointPrefix": "bedrock-agent-runtime"
+				},
+				"aws.auth#sigv4": {
+					"name": "bedrock"
+				},
+				"aws.protocols#restJson1": {}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#Retrieve": {
+			"type": "operation",
+			"input": {
+				"target": "com.amazonaws.bedrockagentruntime#RetrieveRequest"
+			},
+			"output": {
+				"target": "com.amazonaws.bedrockagentruntime#RetrieveResponse"
+			},
+			"traits": {
+				"smithy.api#documentation": "<p>Queries a knowledge base and retrieves information from it.</p>",
+				"smithy.api#http": {
+					"code": 200,
+					"method": "POST",
+					"uri": "/knowledgebases/{knowledgeBaseId}/retrieve"
+				},
+				"smithy.api#readonly": {}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#RetrieveRequest": {
+			"type": "structure",
+			"members": {
+				"knowledgeBaseId": {
+					"target": "smithy.api#String",
+					"traits": {
+						"smithy.api#documentation": "<p>The unique identifier of the knowledge base to query.</p>",
+						"smithy.api#httpLabel": {},
+						"smithy.api#required": {}
+					}
+				},
+				"retrievalQuery": {
+					"target": "com.amazonaws.bedrockagentruntime#KnowledgeBaseQuery",
+					"traits": {
+						"smithy.api#documentation": "<p>Contains the query to send the knowledge base.</p>",
+						"smithy.api#required": {}
+					}
+				}
+			},
+			"traits": {
+				"smithy.api#input": {}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#KnowledgeBaseQuery": {
+			"type": "structure",
+			"members": {
+				"text": {
+					"target": "smithy.api#String",
+					"traits": {
+						"smithy.api#documentation": "<p>The text of the query made to the knowledge base.</p>",
+						"smithy.api#required": {}
+					}
+				}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#RetrieveResponse": {
+			"type": "structure",
+			"members": {
+				"retrievalResults": {
+					"target": "com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResults",
+					"traits": {
+						"smithy.api#documentation": "<p>A list of results from querying the knowledge base.</p>",
+						"smithy.api#required": {}
+					}
+				}
+			},
+			"traits": {
+				"smithy.api#output": {}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResults": {
+			"type": "list",
+			"member": {
+				"target": "com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResult"
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResult": {
+			"type": "structure",
+			"members": {
+				"content": {
+					"target": "com.amazonaws.bedrockagentruntime#RetrievalResultContent",
+					"traits": {
+						"smithy.api#documentation": "<p>Contains information about the content of the chunk.</p>",
+						"smithy.api#required": {}
+					}
+				},
+				"score": {
+					"target": "smithy.api#Double",
+					"traits": {
+						"smithy.api#documentation": "<p>The level of relevance of the result to the query.</p>"
+					}
+				}
+			}
+		},
+		"com.amazonaws.bedrockagentruntime#RetrievalResultContent": {
+			"type": "structure",
+			"members": {
+				"text": {
+					"target": "smithy.api#String",
+					"traits": {
+						"smithy.api#documentation": "<p>The cited text from the data source.</p>"
+					}
+				}
+			}
+		}
+	}
+}
