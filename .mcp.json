@@ -1,0 +1,16 @@
+{
+    "mcpServers": {
+        "awslabs.aws-iac-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.aws-iac-mcp-server@latest"
+            ],
+            "env": {
+                "AWS_PROFILE": "default",
+                "FASTMCP_LOG_LEVEL": "ERROR"
+            },
+            "disabled": false,
+            "autoApprove": []
+        }
+    }
+}
